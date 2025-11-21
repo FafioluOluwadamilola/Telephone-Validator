@@ -1,14 +1,14 @@
 const userInput = document.getElementById('user-input');
 const checkBtn = document.getElementById('check-btn');
 const clearBtn = document.getElementById('clear-btn');
-const resultsDiv = document.getElementById('results-div').querySelector('p');
+const resultsDiv = document.getElementById('results-div');
 
 checkBtn.addEventListener('click', () => {
     const phoneNumber = userInput.value.trim();
 
     // Empty input check
     if (phoneNumber === '') {
-        alert('Please enter a phone number.');
+        alert('Please provide a phone number');
         return;
     }
 
@@ -38,13 +38,5 @@ checkBtn.addEventListener('click', () => {
 
 // Clear button
 clearBtn.addEventListener('click', () => {
-    resultsDiv.style.opacity = 0; // fade out
-
-    setTimeout(() => {
-        userInput.value = '';
-        resultsDiv.textContent = '';
-        resultsDiv.style.opacity = 1;
-        userInput.style.borderColor = ''; // reset border
-        userInput.focus();
-    }, 200);
+        resultsDiv.textContent = '';  
 });
